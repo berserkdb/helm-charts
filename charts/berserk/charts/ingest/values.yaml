@@ -137,24 +137,15 @@ config:
   #                        backs the client up, at-most-once durability.
   # The in_memory modes remove head-of-line blocking for Loki/promtail multi-senders
   # (a slow ack to one sender stalls them all) at the cost of at-most-once durability:
-  # acked data is lost on a crash, or when S3 stays unavailable longer than
-  # inMemoryHoldLimitSecs. Since any request can ask for in_memory, ingest needs
-  # a pod memory limit — without one the buffer is capped and the RSS shed-gate
-  # watches the host (ingest logs a warning at startup). Leave unset to keep the
+  # acked data is lost on a crash or restart. While S3 is unavailable a batch of
+  # acked data is retried until it lands, with no time limit, and newer data
+  # waits in the buffer (see Admission control below for its size). Since any
+  # request can ask for in_memory, ingest needs a pod memory limit — without one
+  # the buffer is capped at 1 GiB and ingest watches the host's free memory
+  # instead (it logs a warning at startup). Leave unset to keep the
   # binary default (durable); override per-environment in
-  # charts/values-<env>.yaml (Dev runs in_memory_drop, under its old name
-  # fast_drop).
+  # charts/values-<env>.yaml (Dev runs in_memory_drop).
   # ackMode: durable
-
-  # How long a batch whose senders were all acked on receipt (in_memory,
-  # in_memory_drop) keeps retrying S3 before it is dropped and counted in
-  # bzrk.ingest.lost_after_ack. Longer loses less in an S3 outage; meanwhile
-  # the stream holds newer data in memory and, once the byte budget is full,
-  # throttles (in_memory) or drops (in_memory_drop) it. A batch that also holds
-  # a durable request ends on that request's deadline instead. Unset keeps the
-  # binary default (21s). Above roughly 60s a silent stream can reach meta's
-  # stream reap (meta.config.nursery.streamReapAfter, 90s) under the held batch.
-  # inMemoryHoldLimitSecs: 21
 
   # Batching knobs (see apps/ingest/src/config.rs for the full surface). The
   # window a batch gets is derived from ackTimeout, and startup refuses a
@@ -163,20 +154,23 @@ config:
     maxBatchBytes: 16777216         # 16 MiB
     maxBatchAgeSecs: 2
 
-  # Admission control. All default in the binary, so leave unset unless you
-  # have a specific reason to override (see apps/ingest/src/config.rs):
-  #   memoryCeilingFraction — the single memory knob (default 0.8, capped 0.8).
-  #     The RSS shed-ceiling = fraction × the pod's memory limit, and the
-  #     in-flight byte budget is derived a fixed step below it (0.75 × that, so
-  #     0.6 × the limit at the default). Lower it for more OOM headroom; both
-  #     gates scale together.
+  # Admission control. resources.limits.memory sizes ingest's buffer: requests
+  # accepted but not yet in S3, in every ack mode. To buffer more, raise the
+  # memory limit. All of these default in the binary, so leave them unset
+  # unless you have a specific reason (see apps/ingest/src/config.rs):
+  #   memoryCeilingFraction — the memory knob (default 0.8, capped 0.8). At this
+  #     fraction of the limit, measured as actual RSS, ingest refuses every new
+  #     request. The buffer is 0.75 × that, so 0.6 × the limit at the default
+  #     (~1.2 GiB at 2Gi); the gap holds what the buffer does not count
+  #     (decoding, the compressed batch being uploaded, the process). One stream
+  #     takes in new requests up to half the buffer. Lower it for more OOM headroom.
   #   maxConcurrentRequests — liveness backstop (default 10000). Memory is
-  #     bounded by the two memory gates above, not this count.
-  #   maxTotalInflightBytes — advanced: only *lowers* the byte budget below its
-  #     derived value (a larger value is clamped). Rarely needed.
+  #     bounded by the buffer and the RSS ceiling, not this count.
+  #   maxTotalInflightBytes — sets a smaller buffer in bytes; a larger value is
+  #     lowered to the derived size. Rarely needed.
   # memoryCeilingFraction: 0.8
   # maxConcurrentRequests: 10000
-  # maxTotalInflightBytes: 1073741824
+  # maxTotalInflightBytes: 536870912
 
   laxUtf8: true                     # Replace invalid UTF-8 with U+FFFD instead of rejecting
 

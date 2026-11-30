@@ -2,12 +2,10 @@
 # Senders need an ingest token: the install notes show how to create one.
 #
 # To start:
-# $ curl -o quick-start-values.yaml https://raw.githubusercontent.com/berserkdb/helm-charts/refs/heads/main/examples/quick-start-values.yaml
+# $ curl -o quick-start-values.yaml https://docs.bzrk.dev/quickstart/quick-start-values.yaml
 #
 # Install with
-# helm repo add berserk https://berserkdb.github.io/helm-charts
-# helm repo update
-# helm install berserk berserk/berserk \
+# helm install berserk oci://images.bzrk.dev/release/charts/berserk \
 #   --namespace bzrk \
 #   --create-namespace \
 #   --set global.s3Credentials.accessKeyId=YOUR_ACCESS_KEY \
