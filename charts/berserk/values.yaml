@@ -192,6 +192,18 @@ global:
     # publishes: each attempt on such an address is wasted and counted in
     # s3.connect.failures. Anything else fails the process at startup.
     ipFamily: ""
+    # Server-side encryption every write asks for: "AES256", "aws:kms" or
+    # "aws:kms:dsse". Empty sends no encryption headers, and the bucket's default
+    # encryption applies. S3 judges a bucket policy by the encryption a write gets, so
+    # set this only where the bucket's default cannot be what its policy requires.
+    # Anything else fails the process at startup.
+    serverSideEncryption: ""
+    # The KMS key for aws:kms and aws:kms:dsse. Without it, S3 uses the AWS
+    # managed key aws/s3.
+    sseKmsKeyId: ""
+    # true or false: whether an aws:kms write uses an S3 Bucket Key. Empty follows
+    # the bucket's own setting. Without one, every read and write is a KMS request.
+    sseBucketKeyEnabled: ""
   # S3 credentials secret configuration
   s3Credentials:
     # Set managed: true and provide accessKeyId/secretAccessKey to have the chart manage the secret

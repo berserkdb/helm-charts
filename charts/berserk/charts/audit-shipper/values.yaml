@@ -48,6 +48,14 @@ config:
   archivePrefix: ""
   # "ipv4", "ipv6" or "any". Empty follows global.storage.ipFamily.
   archiveIpFamily: ""
+  # Server-side encryption every archive write asks for: "AES256", "aws:kms"
+  # or "aws:kms:dsse", with archiveSseKmsKeyId for the KMS key and
+  # archiveSseBucketKeyEnabled (true or false) for an S3 Bucket Key. Empty sends
+  # no encryption headers. The archive is its own bucket, so these never follow
+  # global.storage.
+  archiveServerSideEncryption: ""
+  archiveSseKmsKeyId: ""
+  archiveSseBucketKeyEnabled: ""
   cluster: ""
   batchSize: 5000
   pollIntervalSecs: 300

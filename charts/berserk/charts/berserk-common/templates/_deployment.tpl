@@ -244,10 +244,11 @@ registration code rather than by any one service's config.
 {{- end }}
 
 {{/*
-Object-store connection-pool socket settings, for the services that open S3 pools.
+Object-store connection-pool socket settings and the bucket's write encryption, for
+the services that open S3 pools.
 
-Properties of the ENDPOINT rather than of any one service, so they live under
-global.storage and are rendered identically onto every workload that opens a pool.
+Properties of the ENDPOINT and its bucket rather than of any one service, so they live
+under global.storage and are rendered identically onto every workload that opens a pool.
 Shared here rather than copied per workload: four copies of the emptiness test is
 how they drift apart.
 
@@ -286,6 +287,19 @@ Usage: {{ include "berserk-common.env.s3-pool" . | nindent 12 }}
 {{- if and (ne $ipFamily "") (ne $ipFamily "<nil>") }}
 - name: BZRK_S3_IP_FAMILY
   value: {{ $ipFamily | quote }}
+{{- end }}
+{{- with .Values.global.storage.serverSideEncryption }}
+- name: BZRK_S3_SERVER_SIDE_ENCRYPTION
+  value: {{ . | quote }}
+{{- end }}
+{{- with .Values.global.storage.sseKmsKeyId }}
+- name: BZRK_S3_SSE_KMS_KEY_ID
+  value: {{ . | quote }}
+{{- end }}
+{{- $bucketKey := .Values.global.storage.sseBucketKeyEnabled | toString -}}
+{{- if and (ne $bucketKey "") (ne $bucketKey "<nil>") }}
+- name: BZRK_S3_SSE_BUCKET_KEY_ENABLED
+  value: {{ $bucketKey | quote }}
 {{- end }}
 {{- end }}
 
