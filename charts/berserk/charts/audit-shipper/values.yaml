@@ -46,6 +46,8 @@ config:
   # A bucket shared by several clusters keeps them apart by prefix and
   # cluster name.
   archivePrefix: ""
+  # "ipv4", "ipv6" or "any". Empty follows global.storage.ipFamily.
+  archiveIpFamily: ""
   cluster: ""
   batchSize: 5000
   pollIntervalSecs: 300

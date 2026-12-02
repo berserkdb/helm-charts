@@ -187,6 +187,11 @@ global:
     # Linux TCP_USER_TIMEOUT: how long unacknowledged data may sit before the
     # kernel fails the connection. Off by default, for the same reason.
     tcpUserTimeout: ""
+    # Address families the pool may dial: "ipv4", "ipv6" or "any". Empty means
+    # any. Narrow it where the network cannot route a family the endpoint
+    # publishes: each attempt on such an address is wasted and counted in
+    # s3.connect.failures. Anything else fails the process at startup.
+    ipFamily: ""
   # S3 credentials secret configuration
   s3Credentials:
     # Set managed: true and provide accessKeyId/secretAccessKey to have the chart manage the secret

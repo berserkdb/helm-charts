@@ -270,6 +270,7 @@ Usage: {{ include "berserk-common.env.s3-pool" . | nindent 12 }}
 {{- $idle := .Values.global.storage.poolIdleTimeout | toString -}}
 {{- $keepalive := .Values.global.storage.tcpKeepalive | toString -}}
 {{- $userTimeout := .Values.global.storage.tcpUserTimeout | toString -}}
+{{- $ipFamily := .Values.global.storage.ipFamily | toString -}}
 {{- if and (ne $idle "") (ne $idle "<nil>") }}
 - name: BZRK_S3_POOL_IDLE_TIMEOUT
   value: {{ $idle | quote }}
@@ -281,6 +282,10 @@ Usage: {{ include "berserk-common.env.s3-pool" . | nindent 12 }}
 {{- if and (ne $userTimeout "") (ne $userTimeout "<nil>") }}
 - name: BZRK_S3_TCP_USER_TIMEOUT
   value: {{ $userTimeout | quote }}
+{{- end }}
+{{- if and (ne $ipFamily "") (ne $ipFamily "<nil>") }}
+- name: BZRK_S3_IP_FAMILY
+  value: {{ $ipFamily | quote }}
 {{- end }}
 {{- end }}
 

@@ -10,6 +10,9 @@ data:
     {{- with .Values.config.archivePrefix }}
     archive_prefix: {{ . | quote }}
     {{- end }}
+    {{- with .Values.config.archiveIpFamily | default .Values.global.storage.ipFamily }}
+    archive_ip_family: {{ . | quote }}
+    {{- end }}
     cluster: {{ .Values.config.cluster | default .Values.global.clusterName | default "default" | quote }}
     batch_size: {{ int .Values.config.batchSize }}
     poll_interval_secs: {{ int64 .Values.config.pollIntervalSecs }}
