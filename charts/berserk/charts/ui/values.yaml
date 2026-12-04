@@ -68,22 +68,25 @@ networkPolicy:
     - app: puller
       ports: [{ port: 9590 }]
   additionalIngress: []
-  additionalEgress: []
-  # Workflow outbound hooks (webhook HTTPS + tenant SMTP) when
-  # allowExternalEgress is false. Ports: 443 (webhooks), 25/465/587 (SMTP).
-  # additionalEgress:
-  #   - to:
-  #       - ipBlock:
-  #           cidr: 0.0.0.0/0
-  #     ports:
-  #       - port: 443
-  #         protocol: TCP
-  #       - port: 25
-  #         protocol: TCP
-  #       - port: 465
-  #         protocol: TCP
-  #       - port: 587
-  #         protocol: TCP
+  # SMTP connections (Settings → Integrations → SMTP, alert email channels):
+  # the UI sends mail itself, to a host and port the tenant chooses.
+  # allowExternalEgress only opens global.networkPolicy.externalEgress, which
+  # is 443 and 5432, so without this rule every SMTP connection times out
+  # (the connect is dropped by the policy and never leaves the cluster).
+  # Webhooks need nothing here: they use 443. A relay on another port needs
+  # its own rule; the UI accepts any TCP port. To forbid outbound mail, set
+  # this to [].
+  additionalEgress:
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+      ports:
+        - port: 25
+          protocol: TCP
+        - port: 465
+          protocol: TCP
+        - port: 587
+          protocol: TCP
   # The in-product operator-metrics collector (#4122) scrapes every discovered
   # Berserk pod's operator /metrics, and under `collector.discovery`
   # kubernetes|union also lists pods from the Kubernetes API. Both are generic
