@@ -159,6 +159,33 @@
                   key: {{ $.Values.secrets.feedbackSigningSecretKey | default "feedback_signing_secret" | quote }}
                   optional: true
             {{- end }}
+            {{- $ai := .Values.config.aiProvider | default dict }}
+            {{- if $ai.name }}
+            {{- if not $ai.apiKind }}
+            {{- fail "ui: config.aiProvider.apiKind is required when config.aiProvider.name is set" }}
+            {{- end }}
+            {{- if not $ai.baseUrl }}
+            {{- fail "ui: config.aiProvider.baseUrl is required when config.aiProvider.name is set" }}
+            {{- end }}
+            {{- if not .Values.secrets.aiProviderSecretName }}
+            {{- fail "ui: secrets.aiProviderSecretName is required when config.aiProvider.name is set" }}
+            {{- end }}
+            {{- range $i, $model := $ai.models | default list }}
+            {{- if not (and (kindIs "map" $model) $model.modelId $model.name) }}
+            {{- fail (printf "ui: config.aiProvider.models[%d] needs a modelId and a name" $i) }}
+            {{- end }}
+            {{- end }}
+            # The AI provider the deployment sets; the app refuses keys it does not know.
+            - name: BZRK_AI_PROVIDER
+              value: {{ $ai | toJson | quote }}
+            - name: BZRK_AI_PROVIDER_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.aiProviderSecretName | quote }}
+                  key: {{ .Values.secrets.aiProviderSecretKey | default "api_key" | quote }}
+            {{- else if .Values.secrets.aiProviderSecretName }}
+            {{- fail "ui: secrets.aiProviderSecretName is set but config.aiProvider.name is empty" }}
+            {{- end }}
             {{- $collector := .Values.collector | default dict }}
             {{- if $collector.enabled }}
             # In-product operator-metrics collector (#4122). The default discovery

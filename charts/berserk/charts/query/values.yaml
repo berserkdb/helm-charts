@@ -56,6 +56,9 @@ networkPolicy:
       ports: [{port: 9510}]
     - app: ui
       ports: [{port: 9510}]
+    # meta's redaction job verifies a purging redaction (cluster token only)
+    - app: meta
+      ports: [{port: 9510}]
   egressTo:
     - app: meta
       ports: [{port: 9560}]

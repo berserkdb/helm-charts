@@ -60,11 +60,16 @@ networkPolicy:
   egressTo:
     - app: permissions
       ports: [{port: 9580}]
+    # the redaction job asks query to verify a purging redaction
+    - app: query
+      ports: [{port: 9510}]
   additionalIngress: []
   additionalEgress: []
 
 config:
   permissionsBaseUrl: "http://permissions:9580"
+  # Where the redaction job asks the query service to verify a purging redaction.
+  queryEndpoint: "http://query:9510"
 
   # dbPool: {}  # pool sizing and timeouts; fields and defaults in libs/bzrk_db
   # storageEndpoint: ""

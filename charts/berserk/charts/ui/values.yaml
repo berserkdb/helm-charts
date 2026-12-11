@@ -197,6 +197,25 @@ config:
   feedback:
     url: "https://feedback.bzrk.dev/v1/feedback"
     enabled: true
+  # An AI provider the deployment sets. Agents -> Providers lists it as set by
+  # the deployment, and admins cannot edit, key or delete it. Its key comes
+  # from the Secret in secrets.aiProviderSecretName, which must exist before
+  # `name` is set: the pod does not start without it. At start the UI adds the
+  # listed models the provider lacks; admins can turn them off but not delete
+  # them. To stop setting it, empty `name` and secrets.aiProviderSecretName, and
+  # roll the UI out before deleting the Secret; the UI then clears the key and
+  # leaves the provider and its models to the admins. Empty `name` means no
+  # provider.
+  aiProvider:
+    name: ""
+    # The API the provider speaks: a provider type that Agents -> Providers ->
+    # Add provider offers, such as openai or anthropic.
+    apiKind: ""
+    # The provider's endpoint, such as https://api.openai.com/v1.
+    baseUrl: ""
+    models: []
+    # - modelId: gpt-5
+    #   name: GPT-5
   # OpenTelemetry export. When otlpEnabled (here or via global.observability),
   # the deployment injects the standard OTEL_* env so the UI exports traces to
   # the collector at otlpEndpoint (host:port; scheme added by the template).
@@ -221,6 +240,9 @@ secrets:
   # name empty to use the default; set it to give this cluster its own key.
   feedbackSigningSecretName: ""
   feedbackSigningSecretKey: "feedback_signing_secret"
+  # The API key of config.aiProvider; required when its name is set.
+  aiProviderSecretName: ""
+  aiProviderSecretKey: "api_key"
 
 # In-product operator-metrics collector (#4122). Scrapes every pod in this
 # namespace that discovery finds — by default the ones registered with meta — on
