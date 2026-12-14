@@ -46,15 +46,15 @@ groups:
   # ---------------------------------------------------------------------------
   - name: berserk.meta
     rules:
-      # Grafana: value_above 18 (pool max is 20).
-      - alert: MetaDbPoolNearExhaustion
-        expr: bzrk_meta_db_pool_active > 18
+      # Grafana: value_above 4 (pool max is 5).
+      - alert: MetaDbPoolExhausted
+        expr: bzrk_meta_db_pool_active > 4
         for: 5m
         labels:
           severity: warning
         annotations:
-          summary: "meta DB connection pool near exhaustion"
-          description: "{{ $value }} of 20 connections active on {{ $labels.pod }}."
+          summary: "meta DB connection pool exhausted"
+          description: "{{ $value }} of 5 connections active on {{ $labels.pod }}."
 
       # Grafana: value_above 3600 — a merge job stuck > 60 min.
       - alert: MetaMergeJobStuck

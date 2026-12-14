@@ -312,9 +312,12 @@ global:
       tokenSecret:
         name: ""
         key: ""
-    # Run the CPU (and, where enabled, wait) profiler in every service and the
-    # children it spawns. Set a service's own `config.observability.profilerEnabled`
-    # to override this for that service alone.
+    # Use perf in every service and the children it spawns: the CPU (and,
+    # where enabled, wait) profiler, and the instruction and cycle counters in
+    # query stats. False makes no perf_event_open call at all, for a seccomp
+    # profile that forbids it. Set a service's own
+    # `config.observability.profilerEnabled` to override this for that service
+    # alone.
     profilerEnabled: true
   # NetworkPolicy configuration
   # Requires a CNI plugin that supports NetworkPolicy (Calico, Cilium, or
