@@ -2,8 +2,8 @@ apiVersion: v2
 name: berserk
 description: Berserk - High-performance observability data platform
 type: application
-version: 1.6.6
-appVersion: 1.6.6
+version: 1.6.7
+appVersion: 1.6.7
 
 dependencies:
   - name: meta
