@@ -590,16 +590,15 @@ janitor:
       # a bigger share of one node.
       cpu: "50m"
     limits:
-      # One merge per pod (sequential). `WriterBudget::Auto` is 100% of this
-      # limit, so writers/pass = limit / WRITER_MEMORY_ESTIMATE (4 MiB) ≈ 1024 at
-      # 4Gi — raising the limit means more writers/fewer passes, lowering it adds
-      # passes. The merge heap is small (~few hundred MiB writer pool + ≤64 MiB
-      # hash tracker + ~0.5 GiB vsearch index + ~0.5 GiB baseline); the multi-GiB
-      # OOMs were MIMX alias accumulation, fixed by deduping (mimx_collector).
+      # One merge per pod (sequential). The writers get what this limit leaves
+      # after the hash tracker, the overhead and the vector index
+      # (apps/janitor/src/merge_memory.rs), and a transfer pass holds about 1.5x
+      # the bytes of the groups it writes, so raising the limit means fewer
+      # passes and lowering it adds passes. The multi-GiB OOMs were MIMX alias
+      # accumulation, fixed by deduping (mimx_collector).
       # File-backed page cache (mmap inputs + temp writes) is reclaimable and not
-      # counted against OOM. 4Gi gives ample headroom; requests stay 512Mi
-      # (burstable). NB: keep ≥ ~2x the writer pool — a tighter 2Gi previously
-      # OOMed.
+      # counted against OOM. Requests stay 512Mi (burstable). A tighter 2Gi
+      # previously OOMed.
       memory: "4Gi"
 
   # CPU-based HPA + graceful drain — defaults live in the janitor subchart

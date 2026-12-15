@@ -6,6 +6,25 @@
 replicaCount: 2
 component: backend
 
+# Rollouts without failed queries. The gateway holds a connection to each query
+# pod, found by resolving `query-headless`, and resolves it again every 30s
+# (`DEFAULT_REFRESH_INTERVAL` in apps/gateway/crates/upstream_balance). A pod
+# that stops at once is still in the gateway's set for up to 30s, and a pod
+# that just started is not yet in it, so both have to outlast that interval.
+#
+# preStopSleepSeconds: a terminating pod keeps serving this long before
+# SIGTERM, which stops query's listener at once. By then every gateway has
+# dropped its address; the queries it was running meanwhile can finish.
+preStopSleepSeconds: 40
+# The preStop sleep counts against this, so it must be longer; the rest is
+# time for shutdown.
+terminationGracePeriodSeconds: 60
+# minReadySeconds: a new pod counts as available, and the rollout moves on to
+# the next pod, only after it has been Ready this long, so every gateway has
+# its address before the next old pod stops. Without it, a two-pod rollout
+# leaves a gateway with only stopped addresses for several seconds.
+minReadySeconds: 35
+
 image:
   repository: query
   tag: ""

@@ -25,6 +25,10 @@ spec:
       maxUnavailable: 1
   {{- end }}
   replicas: {{ .Values.replicaCount }}
+  # A rollout replaces the next pod only once this one has been Ready this
+  # long, so every gateway has the new pod's address before the next old one
+  # stops (values.yaml, `minReadySeconds`).
+  minReadySeconds: {{ .Values.minReadySeconds }}
   revisionHistoryLimit: {{ .Values.revisionHistoryLimit | default 2 }}
   selector:
     matchLabels:
@@ -43,6 +47,7 @@ spec:
       # into every pod in the namespace. Figment's Env::prefixed("QUERY_") would
       # pick these up as config keys and the deny_unknown_fields guard would fail.
       enableServiceLinks: false
+      terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
@@ -230,6 +235,10 @@ spec:
               port: http
             failureThreshold: 60
             periodSeconds: 3
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: {{ .Values.preStopSleepSeconds }}
           volumeMounts:
             {{- include "berserk-common.volumeMount.config" . | nindent 12 }}
             {{- include "berserk-common.volumeMount.symbols" . | nindent 12 }}
