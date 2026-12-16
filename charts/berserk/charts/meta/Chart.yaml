@@ -2,8 +2,8 @@ apiVersion: v2
 name: meta
 description: Berserk Meta Service - Metadata management
 type: application
-version: 1.6.10
-appVersion: 1.6.10
+version: 1.6.11
+appVersion: 1.6.11
 dependencies:
   - name: berserk-common
     version: "*"
