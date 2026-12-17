@@ -117,7 +117,7 @@ networkPolicy:
 
 resources:
   requests:
-    memory: "512Mi"
+    memory: "256Mi"
     cpu: "200m"
   limits:
     memory: "2Gi"

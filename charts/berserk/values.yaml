@@ -101,6 +101,14 @@ global:
   # ~2.5x smaller than lz4 and decompresses at lz4 speed, for ~12% more merge
   # CPU; lower levels write faster and read slower.
   rowsZstdLevel: 9
+  # Compress merged ROWS chunks against a zstd dictionary trained per presence
+  # cluster, for the nursery and janitor merges alike. Needs rowsZstdLevel 9.
+  # Opt-in, and one-way: a release from before this flag existed cannot read
+  # the segments it writes, so once it is on, rolling back to such a release
+  # loses access to them. Turn it on only when every service runs a release
+  # that has the flag and none older can come back
+  # (docs/dev/rows-zstd-dictionaries.md).
+  rowsDictionaries: false
   # How much of each merged segment the producer (nursery, janitor) pushes into
   # the owning query node's cache before committing it, so the first query does
   # not have to cold-fetch it from object storage.
@@ -550,7 +558,8 @@ ingest:
 
   resources:
     requests:
-      memory: "512Mi"
+      # Working set is usually 60–250 MiB; the limit absorbs bursts.
+      memory: "256Mi"
       cpu: "200m"
     limits:
       memory: "2Gi"
@@ -616,6 +625,8 @@ janitor:
     # /tmp/segment-cache, see `config.cacheDir`). Sequential per pod; a merge's
     # peak on-disk footprint is compressed inputs + temp files + output ≈ 3× the
     # meta planner's `max_segment_size` (total-compressed-input cap, default 5GB).
+    # With `global.rowsDictionaries` the temp files are LZ4, about twice the
+    # output, so ≈ 4×; the rule below covers both.
     #
     # SIZING RULE (rule of thumb): cache.size >= ~6 × meta max_segment_size. At
     # the 5GB default that is this 30Gi. If you raise meta's max_segment_size,
