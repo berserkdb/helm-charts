@@ -266,3 +266,13 @@ bootstrap:
 # `extraEnvFrom` only when first-class support is genuinely missing.
 extraEnv: []
 extraEnvFrom: []
+
+# HTTPS request hooks called by OpenShell gateways and supervisors.
+openshellIdentity:
+  enabled: false
+  port: 9595
+  issuer: ""
+  audience: "bzrk:identity"
+  tlsSecret: ""
+  jwksConfigMap: ""
+  allowedCidrs: []

@@ -22,6 +22,11 @@
               name: {{ .Values.extraListener.name | default "grpc" }}
               protocol: TCP
             {{- end }}
+            {{- if .Values.openshellIdentity.enabled }}
+            - containerPort: {{ .Values.openshellIdentity.port }}
+              name: openshell-auth
+              protocol: TCP
+            {{- end }}
           env:
             - name: POD_IP
               valueFrom:
@@ -120,12 +125,28 @@
               sleep:
                 seconds: {{ .Values.preStopSleepSeconds }}
           volumeMounts:
+            {{- if .Values.openshellIdentity.enabled }}
+            - name: openshell-identity-tls
+              mountPath: /etc/openshell-identity/tls
+              readOnly: true
+            - name: openshell-identity-trust
+              mountPath: /etc/openshell-identity/trust
+              readOnly: true
+            {{- end }}
             {{- include "berserk-common.volumeMount.config" . | nindent 12 }}
             {{- include "berserk-common.volumeMount.symbols" . | nindent 12 }}
             {{- if .Values.config.metaEndpoint }}
             {{- include "berserk-common.volumeMount.node-id" . | nindent 12 }}
             {{- end }}
       volumes:
+        {{- if .Values.openshellIdentity.enabled }}
+        - name: openshell-identity-tls
+          secret:
+            secretName: {{ required "openshellIdentity.tlsSecret is required" .Values.openshellIdentity.tlsSecret }}
+        - name: openshell-identity-trust
+          configMap:
+            name: {{ required "openshellIdentity.jwksConfigMap is required" .Values.openshellIdentity.jwksConfigMap }}
+        {{- end }}
         {{- include "berserk-common.volume.config" . | nindent 8 }}
         {{- include "berserk-common.volume.symbols" . | nindent 8 }}
         {{- if .Values.config.metaEndpoint }}

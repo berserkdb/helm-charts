@@ -197,6 +197,18 @@ config:
   feedback:
     url: "https://feedback.bzrk.dev/v1/feedback"
     enabled: true
+  # Import this OpenShell connection only when the database has none.
+  # The endpoint and secrets.aiSandboxSecretName enable the import together.
+  # UI edits win on restart. Clear both settings after import to keep a deleted
+  # connection from returning. Rotate the credentials in the UI after import.
+  aiSandbox:
+    name: OpenShell
+    endpoint: ""
+    tlsServerName: ""
+    workspace: default
+    image: ""
+    # Optional UUID for standalone agent trials. Chat and reports use their own identities.
+    serviceAccountId: ""
   # An AI provider the deployment sets. Agents -> Providers lists it as set by
   # the deployment, and admins cannot edit, key or delete it. Its key comes
   # from the Secret in secrets.aiProviderSecretName, which must exist before
@@ -240,6 +252,8 @@ secrets:
   # name empty to use the default; set it to give this cluster its own key.
   feedbackSigningSecretName: ""
   feedbackSigningSecretKey: "feedback_signing_secret"
+  # Existing Secret with ca.crt, tls.crt and tls.key for config.aiSandbox.
+  aiSandboxSecretName: ""
   # The API key of config.aiProvider; required when its name is set.
   aiProviderSecretName: ""
   aiProviderSecretKey: "api_key"

@@ -27,12 +27,31 @@
 {{- else }}
 {{- include "berserk-common.serviceAccountName" . }}
 {{- end }}
+{{- $sandbox := .Values.config.aiSandbox }}
+{{- if $sandbox.endpoint }}
+      volumes:
+        - name: openshell-client
+          secret:
+            secretName: {{ required "ui: secrets.aiSandboxSecretName is required when config.aiSandbox.endpoint is set" .Values.secrets.aiSandboxSecretName | quote }}
+            items:
+              - {key: ca.crt, path: ca.crt}
+              - {key: tls.crt, path: tls.crt}
+              - {key: tls.key, path: tls.key}
+{{- else if .Values.secrets.aiSandboxSecretName }}
+{{- fail "ui: config.aiSandbox.endpoint is required when secrets.aiSandboxSecretName is set" }}
+{{- end }}
       containers:
         - name: ui
           image: {{ include "berserk-common.image" . }}
           imagePullPolicy: {{ .Values.image.pullPolicy | default .Values.global.imagePullPolicy | default "Always" }}
           securityContext:
             allowPrivilegeEscalation: false
+          {{- if $sandbox.endpoint }}
+          volumeMounts:
+            - name: openshell-client
+              mountPath: /etc/berserk/openshell
+              readOnly: true
+          {{- end }}
           ports:
             - containerPort: {{ .Values.service.targetPort }}
               name: http
@@ -139,7 +158,16 @@
             - name: BZRK_INGEST_DATADOG_URL
               value: {{ . | quote }}
             {{- end }}
-            {{- with .Values.config.publicUrlBase }}
+            {{- $origin := .Values.config.publicUrlBase }}
+            {{- if $sandbox.endpoint }}
+            {{- $origin = required "ui: set a public URL for the sandbox callback" (coalesce $origin .Values.config.publicBaseUrl .Values.global.publicBaseUrl) }}
+            {{- if not (hasPrefix "https://" $origin) }}
+            {{- fail "ui: set an HTTPS global.publicBaseUrl or ui.config.publicUrlBase for the sandbox callback" }}
+            {{- end }}
+            - name: BZRK_AI_SANDBOX
+              value: {{ pick $sandbox "name" "endpoint" "tlsServerName" "workspace" "image" "serviceAccountId" | toJson | quote }}
+            {{- end }}
+            {{- with $origin }}
             # Public origin for workflow result links. Unset ⇒ Endpoint URL.
             - name: BZRK_PUBLIC_URL_BASE
               value: {{ . | quote }}
