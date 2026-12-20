@@ -267,12 +267,9 @@ bootstrap:
 extraEnv: []
 extraEnvFrom: []
 
-# HTTPS request hooks called by OpenShell gateways and supervisors.
+# The identity extension signs requests with a key in this public JWKS.
 openshellIdentity:
   enabled: false
-  port: 9595
   issuer: ""
-  audience: "bzrk:identity"
-  tlsSecret: ""
+  workspace: default
   jwksConfigMap: ""
-  allowedCidrs: []

@@ -22,11 +22,6 @@
               name: {{ .Values.extraListener.name | default "grpc" }}
               protocol: TCP
             {{- end }}
-            {{- if .Values.openshellIdentity.enabled }}
-            - containerPort: {{ .Values.openshellIdentity.port }}
-              name: openshell-auth
-              protocol: TCP
-            {{- end }}
           env:
             - name: POD_IP
               valueFrom:
@@ -126,9 +121,6 @@
                 seconds: {{ .Values.preStopSleepSeconds }}
           volumeMounts:
             {{- if .Values.openshellIdentity.enabled }}
-            - name: openshell-identity-tls
-              mountPath: /etc/openshell-identity/tls
-              readOnly: true
             - name: openshell-identity-trust
               mountPath: /etc/openshell-identity/trust
               readOnly: true
@@ -140,9 +132,6 @@
             {{- end }}
       volumes:
         {{- if .Values.openshellIdentity.enabled }}
-        - name: openshell-identity-tls
-          secret:
-            secretName: {{ required "openshellIdentity.tlsSecret is required" .Values.openshellIdentity.tlsSecret }}
         - name: openshell-identity-trust
           configMap:
             name: {{ required "openshellIdentity.jwksConfigMap is required" .Values.openshellIdentity.jwksConfigMap }}

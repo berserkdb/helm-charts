@@ -39,13 +39,6 @@ spec:
       appProtocol: {{ . | quote }}
       {{- end }}
     {{- end }}
-    {{- if .Values.openshellIdentity.enabled }}
-    - port: {{ .Values.openshellIdentity.port }}
-      targetPort: openshell-auth
-      protocol: TCP
-      name: openshell-auth
-      appProtocol: https
-    {{- end }}
     {{- with .Values.metricsPort }}
     {{/*
     The operator /metrics port, reachable through the Service rather than only

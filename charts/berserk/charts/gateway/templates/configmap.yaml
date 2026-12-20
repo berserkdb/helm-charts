@@ -3,7 +3,7 @@ data:
   config.yaml: |
     bind: "0.0.0.0:{{ .Values.service.port }}"
     {{- if .Values.openshellIdentity.enabled }}
-    openshell_middleware: {{ dict "bind" (printf "0.0.0.0:%d" (int .Values.openshellIdentity.port)) "certificate" "/etc/openshell-identity/tls/tls.crt" "private_key" "/etc/openshell-identity/tls/tls.key" "jwks" "/etc/openshell-identity/trust/jwks.json" "issuer" (required "openshellIdentity.issuer is required" .Values.openshellIdentity.issuer) "audience" .Values.openshellIdentity.audience | toJson | quote }}
+    openshell_trust: {{ dict "workspace" (required "openshellIdentity.workspace is required" .Values.openshellIdentity.workspace) "jwks" "/etc/openshell-identity/trust/jwks.json" "issuer" (required "openshellIdentity.issuer is required" .Values.openshellIdentity.issuer) | toJson | quote }}
     {{- end }}
     {{- if .Values.extraListener.enabled }}
     # Second listener — identical surface, separate port. Lets an upstream proxy

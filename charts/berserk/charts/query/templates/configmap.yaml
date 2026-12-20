@@ -20,6 +20,10 @@ data:
     {{- if hasKey .Values.config "queryViaNursery" }}
     query_via_nursery: {{ .Values.config.queryViaNursery }}
     {{- end }}
+    {{- /* With meta's shard_advisor, which declares the table. */}}
+    {{- if .Values.global.shardAdvisor }}
+    shard_usage_records: true
+    {{- end }}
     {{- /* Second destination for the anonymized query-usage stream. Unset
           leaves the records in the service log stream only — see
           docs → Operations → Query Usage Reporting. */}}

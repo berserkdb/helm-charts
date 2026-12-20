@@ -34,9 +34,15 @@
           secret:
             secretName: {{ required "ui: secrets.aiSandboxSecretName is required when config.aiSandbox.endpoint is set" .Values.secrets.aiSandboxSecretName | quote }}
             items:
+              {{- if not $sandbox.systemTrust }}
               - {key: ca.crt, path: ca.crt}
+              {{- end }}
+              {{- if $sandbox.workspaceToken }}
+              - {key: token, path: token}
+              {{- else }}
               - {key: tls.crt, path: tls.crt}
               - {key: tls.key, path: tls.key}
+              {{- end }}
 {{- else if .Values.secrets.aiSandboxSecretName }}
 {{- fail "ui: config.aiSandbox.endpoint is required when secrets.aiSandboxSecretName is set" }}
 {{- end }}
@@ -158,14 +164,22 @@
             - name: BZRK_INGEST_DATADOG_URL
               value: {{ . | quote }}
             {{- end }}
+            - name: BZRK_UI_IMAGE_TAG
+              value: {{ include "berserk-common.imageTag" . | quote }}
             {{- $origin := .Values.config.publicUrlBase }}
             {{- if $sandbox.endpoint }}
             {{- $origin = required "ui: set a public URL for the sandbox callback" (coalesce $origin .Values.config.publicBaseUrl .Values.global.publicBaseUrl) }}
             {{- if not (hasPrefix "https://" $origin) }}
             {{- fail "ui: set an HTTPS global.publicBaseUrl or ui.config.publicUrlBase for the sandbox callback" }}
             {{- end }}
+            {{- if $sandbox.workspaceToken }}
+            - name: BZRK_OPENSHELL_WORKSPACE_TOKEN
+              value: "true"
+            {{- end }}
+            - name: BZRK_OPENSHELL_SYSTEM_TRUST
+              value: {{ $sandbox.systemTrust | quote }}
             - name: BZRK_AI_SANDBOX
-              value: {{ pick $sandbox "name" "endpoint" "tlsServerName" "workspace" "image" "serviceAccountId" | toJson | quote }}
+              value: {{ pick $sandbox "endpoint" "tlsServerName" "workspace" "image" | toJson | quote }}
             {{- end }}
             {{- with $origin }}
             # Public origin for workflow result links. Unset ⇒ Endpoint URL.

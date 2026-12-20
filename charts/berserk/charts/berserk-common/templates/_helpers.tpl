@@ -47,6 +47,10 @@ app.kubernetes.io/name: {{ include "berserk-common.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
+{{- define "berserk-common.imageTag" -}}
+{{- .Values.image.tag | default .Values.global.imageTag | default (printf "v%s" .Chart.AppVersion) -}}
+{{- end }}
+
 {{/*
 Image name. A digest pins the image; a tag set beside it is kept only as a
 readable name (repo:tag@digest).
@@ -59,7 +63,7 @@ readable name (repo:tag@digest).
 {{- else if .Values.image.digest }}
 {{- printf "%s/%s@%s" $registry $repository .Values.image.digest }}
 {{- else }}
-{{- $tag := .Values.image.tag | default .Values.global.imageTag | default (printf "v%s" .Chart.AppVersion) }}
+{{- $tag := include "berserk-common.imageTag" . }}
 {{- printf "%s/%s:%s" $registry $repository $tag }}
 {{- end }}
 {{- end }}
