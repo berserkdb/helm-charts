@@ -264,6 +264,23 @@
               value: "grpc"
             {{- include "berserk-common.env.otlp-ui" . | trim | nindent 12 }}
             {{- include "berserk-common.env.cluster-name" . | nindent 12 }}
+            {{- with .Values.evalDatasets }}
+            {{- if or .bucket .endpoint .credentialsSecret }}
+            - name: EVAL_DATASETS_S3_ENDPOINT
+              value: {{ required "ui.evalDatasets.endpoint is required" .endpoint | quote }}
+            - name: EVAL_DATASETS_S3_BUCKET
+              value: {{ required "ui.evalDatasets.bucket is required" .bucket | quote }}
+            - name: EVAL_DATASETS_S3_REGION
+              value: {{ .region | default "us-east-1" | quote }}
+            {{- range $key := list "AWS_ACCESS_KEY_ID" "AWS_SECRET_ACCESS_KEY" }}
+            - name: EVAL_DATASETS_S3_{{ trimPrefix "AWS_" $key }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ required "ui.evalDatasets.credentialsSecret is required" $.Values.evalDatasets.credentialsSecret | quote }}
+                  key: {{ $key }}
+            {{- end }}
+            {{- end }}
+            {{- end }}
             {{- with .Values.extraEnv }}
             {{- toYaml . | nindent 12 }}
             {{- end }}

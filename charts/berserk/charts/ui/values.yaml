@@ -358,6 +358,15 @@ collector:
   # - query:9511
   # - meta:9560
 
+# Private S3 storage for versioned eval datasets. The endpoint must be reachable
+# by users' browsers, with CORS allowing PUT from the UI origin. The named
+# Secret has AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY for this bucket.
+evalDatasets:
+  endpoint: ""
+  bucket: ""
+  region: us-east-1
+  credentialsSecret: ""
+
 # Extra env vars — escape hatch for env we don't (yet) have first-class chart
 # support for.
 extraEnv: []

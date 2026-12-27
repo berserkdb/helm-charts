@@ -6,6 +6,11 @@ component: gateway
 # controllers and kube-proxy keep routing to it for a few more seconds. The
 # sleep keeps the gateway serving those requests until SIGTERM.
 preStopSleepSeconds: 10
+# The preStop sleep counts against this. The rest is for the shutdown: up to 3s to
+# leave the fleet registry, 40s for the requests in flight to finish, 5s to close
+# the database pool and 5s to send the last telemetry. A longer sleep needs a
+# longer grace period.
+terminationGracePeriodSeconds: 70
 
 image:
   repository: gateway
