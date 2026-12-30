@@ -130,6 +130,15 @@ global:
   # has already proven. Ingest walks every row it writes either way: those rows
   # come from outside.
   verifyRowContents: false
+  # How often at most the shard-field advisor analyses each table: a janitor, after
+  # merging a large segment (2 GiB or more, uncompressed), measures on it whether other
+  # shard fields or weights would store less or let queries skip more. A table with
+  # nothing left to measure is analysed less often, down to once a day. An analysis
+  # takes one of the janitor's merge workers for a few minutes. It changes no table.
+  # Its records stay in this install's `system` database (`shard_usage` and
+  # `shard_config_reports`), so it is off where services do not send their telemetry
+  # to this install's own ingest (`observability` below). At most 30d; "" turns it off.
+  shardAdvisor: 1h
   # The most bytes one lookup-table upload may be, uncompressed. Meta refuses a larger upload at
   # registration and lookup-tables at creation, so the two read this one value. The row stream
   # (8 ×), the built file (2 ×), an IP-range index's temporary space (2 ×), the extractor's

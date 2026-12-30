@@ -2,8 +2,8 @@ apiVersion: v2
 name: janitor
 description: Berserk Janitor Service - Background maintenance and segment merging
 type: application
-version: 1.7.6
-appVersion: 1.7.6
+version: 1.7.7
+appVersion: 1.7.7
 dependencies:
   - name: berserk-common
     version: "*"
