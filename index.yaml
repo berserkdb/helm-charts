@@ -2,8 +2,63 @@ apiVersion: v1
 entries:
   berserk:
   - apiVersion: v2
+    appVersion: 1.8.0
+    created: "2026-12-31T13:49:08.285322434+01:00"
+    dependencies:
+    - condition: meta.enabled
+      name: meta
+      repository: ""
+      version: 1.8.0
+    - condition: query.enabled
+      name: query
+      repository: ""
+      version: 1.8.0
+    - condition: ingest.enabled
+      name: ingest
+      repository: ""
+      version: 1.8.0
+    - condition: janitor.enabled
+      name: janitor
+      repository: ""
+      version: 1.8.0
+    - condition: ui.enabled
+      name: ui
+      repository: ""
+      version: 1.8.0
+    - condition: nursery.enabled
+      name: nursery
+      repository: ""
+      version: 1.8.0
+    - condition: gateway.enabled
+      name: gateway
+      repository: ""
+      version: 1.8.0
+    - condition: permissions.enabled
+      name: permissions
+      repository: ""
+      version: 1.8.0
+    - condition: audit-shipper.enabled
+      name: audit-shipper
+      repository: ""
+      version: 1.8.0
+    - condition: puller.enabled
+      name: puller
+      repository: ""
+      version: 1.8.0
+    - condition: lookup-tables.enabled
+      name: lookup-tables
+      repository: ""
+      version: 1.8.0
+    description: Berserk - High-performance observability data platform
+    digest: 638e9e17cf7769d6a489ab20d3981578dc706fa41bcab4d00a0722e067ff72b3
+    name: berserk
+    type: application
+    urls:
+    - berserk-1.8.0.tgz
+    version: 1.8.0
+  - apiVersion: v2
     appVersion: 1.7.7
-    created: "2026-12-30T13:51:15.488861465+01:00"
+    created: "2026-12-31T13:49:08.268977131+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -58,7 +113,7 @@ entries:
     version: 1.7.7
   - apiVersion: v2
     appVersion: 1.7.6
-    created: "2026-12-30T13:51:15.479995653+01:00"
+    created: "2026-12-31T13:49:08.251424122+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -113,7 +168,7 @@ entries:
     version: 1.7.6
   - apiVersion: v2
     appVersion: 1.7.5
-    created: "2026-12-30T13:51:15.469410858+01:00"
+    created: "2026-12-31T13:49:08.235272761+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -168,7 +223,7 @@ entries:
     version: 1.7.5
   - apiVersion: v2
     appVersion: 1.7.4
-    created: "2026-12-30T13:51:15.460017165+01:00"
+    created: "2026-12-31T13:49:08.215333644+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -223,7 +278,7 @@ entries:
     version: 1.7.4
   - apiVersion: v2
     appVersion: 1.7.3
-    created: "2026-12-30T13:51:15.449994926+01:00"
+    created: "2026-12-31T13:49:08.200132377+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -278,7 +333,7 @@ entries:
     version: 1.7.3
   - apiVersion: v2
     appVersion: 1.7.2
-    created: "2026-12-30T13:51:15.435569182+01:00"
+    created: "2026-12-31T13:49:08.183883967+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -333,7 +388,7 @@ entries:
     version: 1.7.2
   - apiVersion: v2
     appVersion: 1.7.1
-    created: "2026-12-30T13:51:15.425211545+01:00"
+    created: "2026-12-31T13:49:08.16699365+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -388,7 +443,7 @@ entries:
     version: 1.7.1
   - apiVersion: v2
     appVersion: 1.7.0
-    created: "2026-12-30T13:51:15.416864898+01:00"
+    created: "2026-12-31T13:49:08.147211472+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -443,7 +498,7 @@ entries:
     version: 1.7.0
   - apiVersion: v2
     appVersion: 1.6.11
-    created: "2026-12-30T13:51:15.312904777+01:00"
+    created: "2026-12-31T13:49:07.983254727+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -498,7 +553,7 @@ entries:
     version: 1.6.11
   - apiVersion: v2
     appVersion: 1.6.10
-    created: "2026-12-30T13:51:15.302340025+01:00"
+    created: "2026-12-31T13:49:07.964283235+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -553,7 +608,7 @@ entries:
     version: 1.6.10
   - apiVersion: v2
     appVersion: 1.6.9
-    created: "2026-12-30T13:51:15.406359539+01:00"
+    created: "2026-12-31T13:49:08.125398032+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -608,7 +663,7 @@ entries:
     version: 1.6.9
   - apiVersion: v2
     appVersion: 1.6.8
-    created: "2026-12-30T13:51:15.396121322+01:00"
+    created: "2026-12-31T13:49:08.106317346+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -663,7 +718,7 @@ entries:
     version: 1.6.8
   - apiVersion: v2
     appVersion: 1.6.7
-    created: "2026-12-30T13:51:15.383500644+01:00"
+    created: "2026-12-31T13:49:08.084996934+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -718,7 +773,7 @@ entries:
     version: 1.6.7
   - apiVersion: v2
     appVersion: 1.6.6
-    created: "2026-12-30T13:51:15.370416724+01:00"
+    created: "2026-12-31T13:49:08.067105042+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -773,7 +828,7 @@ entries:
     version: 1.6.6
   - apiVersion: v2
     appVersion: 1.6.5
-    created: "2026-12-30T13:51:15.361074366+01:00"
+    created: "2026-12-31T13:49:08.049800531+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -828,7 +883,7 @@ entries:
     version: 1.6.5
   - apiVersion: v2
     appVersion: 1.6.4
-    created: "2026-12-30T13:51:15.347558066+01:00"
+    created: "2026-12-31T13:49:08.03346367+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -883,7 +938,7 @@ entries:
     version: 1.6.4
   - apiVersion: v2
     appVersion: 1.6.3
-    created: "2026-12-30T13:51:15.338284678+01:00"
+    created: "2026-12-31T13:49:08.016543608+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -938,7 +993,7 @@ entries:
     version: 1.6.3
   - apiVersion: v2
     appVersion: 1.6.2
-    created: "2026-12-30T13:51:15.323367113+01:00"
+    created: "2026-12-31T13:49:07.99901437+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -993,7 +1048,7 @@ entries:
     version: 1.6.2
   - apiVersion: v2
     appVersion: 1.6.1
-    created: "2026-12-30T13:51:15.291411327+01:00"
+    created: "2026-12-31T13:49:07.946318615+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1048,7 +1103,7 @@ entries:
     version: 1.6.1
   - apiVersion: v2
     appVersion: 1.6.0
-    created: "2026-12-30T13:51:15.280909271+01:00"
+    created: "2026-12-31T13:49:07.929511708+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1103,7 +1158,7 @@ entries:
     version: 1.6.0
   - apiVersion: v2
     appVersion: 1.5.1
-    created: "2026-12-30T13:51:15.26709353+01:00"
+    created: "2026-12-31T13:49:07.914365983+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1158,7 +1213,7 @@ entries:
     version: 1.5.1
   - apiVersion: v2
     appVersion: 1.5.0
-    created: "2026-12-30T13:51:15.252632536+01:00"
+    created: "2026-12-31T13:49:07.895994965+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1213,7 +1268,7 @@ entries:
     version: 1.5.0
   - apiVersion: v2
     appVersion: 1.4.3-rc.3
-    created: "2026-12-30T13:51:15.238280595+01:00"
+    created: "2026-12-31T13:49:07.876607977+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1268,7 +1323,7 @@ entries:
     version: 1.4.3-rc.3
   - apiVersion: v2
     appVersion: 1.4.3-rc.1
-    created: "2026-12-30T13:51:15.225171963+01:00"
+    created: "2026-12-31T13:49:07.859618263+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1323,7 +1378,7 @@ entries:
     version: 1.4.3-rc.1
   - apiVersion: v2
     appVersion: 1.4.2
-    created: "2026-12-30T13:51:15.21146506+01:00"
+    created: "2026-12-31T13:49:07.842139539+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1378,7 +1433,7 @@ entries:
     version: 1.4.2
   - apiVersion: v2
     appVersion: 1.4.1-rc.3
-    created: "2026-12-30T13:51:15.200363312+01:00"
+    created: "2026-12-31T13:49:07.827155527+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1433,7 +1488,7 @@ entries:
     version: 1.4.1-rc.3
   - apiVersion: v2
     appVersion: 1.4.1-rc.2
-    created: "2026-12-30T13:51:15.191381316+01:00"
+    created: "2026-12-31T13:49:07.809471733+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1488,7 +1543,7 @@ entries:
     version: 1.4.1-rc.2
   - apiVersion: v2
     appVersion: 1.4.1-rc.1
-    created: "2026-12-30T13:51:15.180161041+01:00"
+    created: "2026-12-31T13:49:07.791664715+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1543,7 +1598,7 @@ entries:
     version: 1.4.1-rc.1
   - apiVersion: v2
     appVersion: 1.4.0
-    created: "2026-12-30T13:51:15.171795171+01:00"
+    created: "2026-12-31T13:49:07.770781069+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1598,7 +1653,7 @@ entries:
     version: 1.4.0
   - apiVersion: v2
     appVersion: 1.3.1-rc.1
-    created: "2026-12-30T13:51:15.160940178+01:00"
+    created: "2026-12-31T13:49:07.754710102+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1653,7 +1708,7 @@ entries:
     version: 1.3.1-rc.1
   - apiVersion: v2
     appVersion: 1.3.0
-    created: "2026-12-30T13:51:15.147618315+01:00"
+    created: "2026-12-31T13:49:07.737050983+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1708,7 +1763,7 @@ entries:
     version: 1.3.0
   - apiVersion: v2
     appVersion: 1.2.4
-    created: "2026-12-30T13:51:15.133038338+01:00"
+    created: "2026-12-31T13:49:07.720049822+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1763,7 +1818,7 @@ entries:
     version: 1.2.4
   - apiVersion: v2
     appVersion: 1.2.3
-    created: "2026-12-30T13:51:15.124728351+01:00"
+    created: "2026-12-31T13:49:07.702427074+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1818,7 +1873,7 @@ entries:
     version: 1.2.3
   - apiVersion: v2
     appVersion: 1.2.1
-    created: "2026-12-30T13:51:15.113043581+01:00"
+    created: "2026-12-31T13:49:07.684425879+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1873,7 +1928,7 @@ entries:
     version: 1.2.1
   - apiVersion: v2
     appVersion: 1.2.0
-    created: "2026-12-30T13:51:15.095458843+01:00"
+    created: "2026-12-31T13:49:07.667492695+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1928,7 +1983,7 @@ entries:
     version: 1.2.0
   - apiVersion: v2
     appVersion: 1.1.20-rc.5
-    created: "2026-12-30T13:51:14.674550115+01:00"
+    created: "2026-12-31T13:49:07.230789093+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -1983,7 +2038,7 @@ entries:
     version: 1.1.20-rc.5
   - apiVersion: v2
     appVersion: 1.1.20-rc.4
-    created: "2026-12-30T13:51:14.656124917+01:00"
+    created: "2026-12-31T13:49:07.213054787+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2038,7 +2093,7 @@ entries:
     version: 1.1.20-rc.4
   - apiVersion: v2
     appVersion: 1.1.20-rc.3
-    created: "2026-12-30T13:51:14.639434538+01:00"
+    created: "2026-12-31T13:49:07.197986419+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2093,7 +2148,7 @@ entries:
     version: 1.1.20-rc.3
   - apiVersion: v2
     appVersion: 1.1.20-rc.2
-    created: "2026-12-30T13:51:14.621893631+01:00"
+    created: "2026-12-31T13:49:07.18350549+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2148,7 +2203,7 @@ entries:
     version: 1.1.20-rc.2
   - apiVersion: v2
     appVersion: 1.1.20-rc.1
-    created: "2026-12-30T13:51:14.605194715+01:00"
+    created: "2026-12-31T13:49:07.166793926+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2203,7 +2258,7 @@ entries:
     version: 1.1.20-rc.1
   - apiVersion: v2
     appVersion: 1.1.19
-    created: "2026-12-30T13:51:14.516447793+01:00"
+    created: "2026-12-31T13:49:07.093480524+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2258,7 +2313,7 @@ entries:
     version: 1.1.19
   - apiVersion: v2
     appVersion: 1.1.19-rc.9
-    created: "2026-12-30T13:51:14.501685307+01:00"
+    created: "2026-12-31T13:49:07.079074679+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2313,7 +2368,7 @@ entries:
     version: 1.1.19-rc.9
   - apiVersion: v2
     appVersion: 1.1.19-rc.8
-    created: "2026-12-30T13:51:14.486913727+01:00"
+    created: "2026-12-31T13:49:07.066460213+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2368,7 +2423,7 @@ entries:
     version: 1.1.19-rc.8
   - apiVersion: v2
     appVersion: 1.1.19-rc.7
-    created: "2026-12-30T13:51:14.470524019+01:00"
+    created: "2026-12-31T13:49:07.051276791+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2423,7 +2478,7 @@ entries:
     version: 1.1.19-rc.7
   - apiVersion: v2
     appVersion: 1.1.19-rc.6
-    created: "2026-12-30T13:51:14.45556299+01:00"
+    created: "2026-12-31T13:49:07.033462383+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2478,7 +2533,7 @@ entries:
     version: 1.1.19-rc.6
   - apiVersion: v2
     appVersion: 1.1.19-rc.3
-    created: "2026-12-30T13:51:14.441744855+01:00"
+    created: "2026-12-31T13:49:07.02007739+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2533,7 +2588,7 @@ entries:
     version: 1.1.19-rc.3
   - apiVersion: v2
     appVersion: 1.1.19-rc.2
-    created: "2026-12-30T13:51:14.429514858+01:00"
+    created: "2026-12-31T13:49:07.00299352+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2588,7 +2643,7 @@ entries:
     version: 1.1.19-rc.2
   - apiVersion: v2
     appVersion: 1.1.18-rc.3
-    created: "2026-12-30T13:51:14.415763636+01:00"
+    created: "2026-12-31T13:49:06.988517265+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2643,7 +2698,7 @@ entries:
     version: 1.1.18-rc.3
   - apiVersion: v2
     appVersion: 1.1.18-rc.2
-    created: "2026-12-30T13:51:14.400015887+01:00"
+    created: "2026-12-31T13:49:06.974215668+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2698,7 +2753,7 @@ entries:
     version: 1.1.18-rc.2
   - apiVersion: v2
     appVersion: 1.1.18-rc.1
-    created: "2026-12-30T13:51:14.385640136+01:00"
+    created: "2026-12-31T13:49:06.957683466+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2753,7 +2808,7 @@ entries:
     version: 1.1.18-rc.1
   - apiVersion: v2
     appVersion: 1.1.17-rc.1
-    created: "2026-12-30T13:51:14.371351589+01:00"
+    created: "2026-12-31T13:49:06.943252871+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2804,7 +2859,7 @@ entries:
     version: 1.1.17-rc.1
   - apiVersion: v2
     appVersion: 1.1.16
-    created: "2026-12-30T13:51:14.35972714+01:00"
+    created: "2026-12-31T13:49:06.92598983+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2851,7 +2906,7 @@ entries:
     version: 1.1.16
   - apiVersion: v2
     appVersion: 1.1.16-rc.4
-    created: "2026-12-30T13:51:14.348944911+01:00"
+    created: "2026-12-31T13:49:06.914367559+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2898,7 +2953,7 @@ entries:
     version: 1.1.16-rc.4
   - apiVersion: v2
     appVersion: 1.1.16-rc.3
-    created: "2026-12-30T13:51:14.340715612+01:00"
+    created: "2026-12-31T13:49:06.903543008+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2945,7 +3000,7 @@ entries:
     version: 1.1.16-rc.3
   - apiVersion: v2
     appVersion: 1.1.16-rc.2
-    created: "2026-12-30T13:51:14.329819249+01:00"
+    created: "2026-12-31T13:49:06.890354708+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -2992,7 +3047,7 @@ entries:
     version: 1.1.16-rc.2
   - apiVersion: v2
     appVersion: 1.1.16-rc.1
-    created: "2026-12-30T13:51:14.318844058+01:00"
+    created: "2026-12-31T13:49:06.877654868+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3039,7 +3094,7 @@ entries:
     version: 1.1.16-rc.1
   - apiVersion: v2
     appVersion: 1.1.15
-    created: "2026-12-30T13:51:14.307054094+01:00"
+    created: "2026-12-31T13:49:06.867691714+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3086,7 +3141,7 @@ entries:
     version: 1.1.15
   - apiVersion: v2
     appVersion: 1.1.15-rc.2
-    created: "2026-12-30T13:51:14.293367093+01:00"
+    created: "2026-12-31T13:49:06.854840164+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3133,7 +3188,7 @@ entries:
     version: 1.1.15-rc.2
   - apiVersion: v2
     appVersion: 1.1.15-rc.1
-    created: "2026-12-30T13:51:14.280241204+01:00"
+    created: "2026-12-31T13:49:06.834678922+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3180,7 +3235,7 @@ entries:
     version: 1.1.15-rc.1
   - apiVersion: v2
     appVersion: 1.1.14
-    created: "2026-12-30T13:51:14.268211313+01:00"
+    created: "2026-12-31T13:49:06.823409633+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3227,7 +3282,7 @@ entries:
     version: 1.1.14
   - apiVersion: v2
     appVersion: 1.1.13
-    created: "2026-12-30T13:51:14.25882827+01:00"
+    created: "2026-12-31T13:49:06.807794957+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3274,7 +3329,7 @@ entries:
     version: 1.1.13
   - apiVersion: v2
     appVersion: 1.1.13-rc.6
-    created: "2026-12-30T13:51:14.243067447+01:00"
+    created: "2026-12-31T13:49:06.796016415+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3321,7 +3376,7 @@ entries:
     version: 1.1.13-rc.6
   - apiVersion: v2
     appVersion: 1.1.13-rc.5
-    created: "2026-12-30T13:51:14.230356583+01:00"
+    created: "2026-12-31T13:49:06.78458511+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3368,7 +3423,7 @@ entries:
     version: 1.1.13-rc.5
   - apiVersion: v2
     appVersion: 1.1.13-rc.4
-    created: "2026-12-30T13:51:14.218486272+01:00"
+    created: "2026-12-31T13:49:06.774010332+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3415,7 +3470,7 @@ entries:
     version: 1.1.13-rc.4
   - apiVersion: v2
     appVersion: 1.1.13-rc.3
-    created: "2026-12-30T13:51:14.206423488+01:00"
+    created: "2026-12-31T13:49:06.761894992+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3462,7 +3517,7 @@ entries:
     version: 1.1.13-rc.3
   - apiVersion: v2
     appVersion: 1.1.13-rc.2
-    created: "2026-12-30T13:51:14.194499195+01:00"
+    created: "2026-12-31T13:49:06.750549804+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3509,7 +3564,7 @@ entries:
     version: 1.1.13-rc.2
   - apiVersion: v2
     appVersion: 1.1.13-rc.1
-    created: "2026-12-30T13:51:14.182139064+01:00"
+    created: "2026-12-31T13:49:06.73714456+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3556,7 +3611,7 @@ entries:
     version: 1.1.13-rc.1
   - apiVersion: v2
     appVersion: 1.1.12-rc.4
-    created: "2026-12-30T13:51:14.169044202+01:00"
+    created: "2026-12-31T13:49:06.727687887+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3603,7 +3658,7 @@ entries:
     version: 1.1.12-rc.4
   - apiVersion: v2
     appVersion: 1.1.12-rc.3
-    created: "2026-12-30T13:51:14.157571855+01:00"
+    created: "2026-12-31T13:49:06.716507394+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3650,7 +3705,7 @@ entries:
     version: 1.1.12-rc.3
   - apiVersion: v2
     appVersion: 1.1.11-rc.1
-    created: "2026-12-30T13:51:14.145730532+01:00"
+    created: "2026-12-31T13:49:06.703950832+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3697,7 +3752,7 @@ entries:
     version: 1.1.11-rc.1
   - apiVersion: v2
     appVersion: 1.1.10-rc.6
-    created: "2026-12-30T13:51:14.134766773+01:00"
+    created: "2026-12-31T13:49:06.692920515+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3744,7 +3799,7 @@ entries:
     version: 1.1.10-rc.6
   - apiVersion: v2
     appVersion: 1.1.10-rc.5
-    created: "2026-12-30T13:51:14.118765914+01:00"
+    created: "2026-12-31T13:49:06.680446691+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3791,7 +3846,7 @@ entries:
     version: 1.1.10-rc.5
   - apiVersion: v2
     appVersion: 1.1.10-rc.4
-    created: "2026-12-30T13:51:14.106469898+01:00"
+    created: "2026-12-31T13:49:06.668359695+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3838,7 +3893,7 @@ entries:
     version: 1.1.10-rc.4
   - apiVersion: v2
     appVersion: 1.1.10-rc.3
-    created: "2026-12-30T13:51:14.095635251+01:00"
+    created: "2026-12-31T13:49:06.655926422+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3881,7 +3936,7 @@ entries:
     version: 1.1.10-rc.3
   - apiVersion: v2
     appVersion: 1.1.10-rc.2
-    created: "2026-12-30T13:51:14.084826922+01:00"
+    created: "2026-12-31T13:49:06.644854372+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3924,7 +3979,7 @@ entries:
     version: 1.1.10-rc.2
   - apiVersion: v2
     appVersion: 1.1.10-rc.1
-    created: "2026-12-30T13:51:14.074315616+01:00"
+    created: "2026-12-31T13:49:06.633465121+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -3967,7 +4022,7 @@ entries:
     version: 1.1.10-rc.1
   - apiVersion: v2
     appVersion: 1.1.9-rc.6
-    created: "2026-12-30T13:51:15.077033659+01:00"
+    created: "2026-12-31T13:49:07.652133075+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4010,7 +4065,7 @@ entries:
     version: 1.1.9-rc.6
   - apiVersion: v2
     appVersion: 1.1.9-rc.5
-    created: "2026-12-30T13:51:15.065890163+01:00"
+    created: "2026-12-31T13:49:07.639823545+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4053,7 +4108,7 @@ entries:
     version: 1.1.9-rc.5
   - apiVersion: v2
     appVersion: 1.1.9-rc.4
-    created: "2026-12-30T13:51:15.055153018+01:00"
+    created: "2026-12-31T13:49:07.62607648+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4096,7 +4151,7 @@ entries:
     version: 1.1.9-rc.4
   - apiVersion: v2
     appVersion: 1.1.9-rc.3
-    created: "2026-12-30T13:51:15.046636008+01:00"
+    created: "2026-12-31T13:49:07.614812292+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4139,7 +4194,7 @@ entries:
     version: 1.1.9-rc.3
   - apiVersion: v2
     appVersion: 1.1.9-rc.2
-    created: "2026-12-30T13:51:15.035257365+01:00"
+    created: "2026-12-31T13:49:07.604045355+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4182,7 +4237,7 @@ entries:
     version: 1.1.9-rc.2
   - apiVersion: v2
     appVersion: 1.1.9-rc.1
-    created: "2026-12-30T13:51:15.024139097+01:00"
+    created: "2026-12-31T13:49:07.588104535+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4225,7 +4280,7 @@ entries:
     version: 1.1.9-rc.1
   - apiVersion: v2
     appVersion: 1.1.8-rc.6
-    created: "2026-12-30T13:51:15.003392984+01:00"
+    created: "2026-12-31T13:49:07.573241364+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4268,7 +4323,7 @@ entries:
     version: 1.1.8-rc.6
   - apiVersion: v2
     appVersion: 1.1.8-rc.5
-    created: "2026-12-30T13:51:14.992908321+01:00"
+    created: "2026-12-31T13:49:07.561898533+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4311,7 +4366,7 @@ entries:
     version: 1.1.8-rc.5
   - apiVersion: v2
     appVersion: 1.1.8-rc.4
-    created: "2026-12-30T13:51:14.984094567+01:00"
+    created: "2026-12-31T13:49:07.547634344+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4354,7 +4409,7 @@ entries:
     version: 1.1.8-rc.4
   - apiVersion: v2
     appVersion: 1.1.8-rc.3
-    created: "2026-12-30T13:51:14.975024946+01:00"
+    created: "2026-12-31T13:49:07.534669205+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4397,7 +4452,7 @@ entries:
     version: 1.1.8-rc.3
   - apiVersion: v2
     appVersion: 1.1.8-rc.2
-    created: "2026-12-30T13:51:14.964707308+01:00"
+    created: "2026-12-31T13:49:07.522318509+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4440,7 +4495,7 @@ entries:
     version: 1.1.8-rc.2
   - apiVersion: v2
     appVersion: 1.1.8-rc.1
-    created: "2026-12-30T13:51:14.955422228+01:00"
+    created: "2026-12-31T13:49:07.508686303+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4483,7 +4538,7 @@ entries:
     version: 1.1.8-rc.1
   - apiVersion: v2
     appVersion: 1.1.8-ai-cost.1
-    created: "2026-12-30T13:51:14.94197289+01:00"
+    created: "2026-12-31T13:49:07.495500006+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4526,7 +4581,7 @@ entries:
     version: 1.1.8-ai-cost.1
   - apiVersion: v2
     appVersion: 1.1.7-rc.3
-    created: "2026-12-30T13:51:14.931126567+01:00"
+    created: "2026-12-31T13:49:07.481479729+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4569,7 +4624,7 @@ entries:
     version: 1.1.7-rc.3
   - apiVersion: v2
     appVersion: 1.1.7-rc.2
-    created: "2026-12-30T13:51:14.916819521+01:00"
+    created: "2026-12-31T13:49:07.471094681+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4612,7 +4667,7 @@ entries:
     version: 1.1.7-rc.2
   - apiVersion: v2
     appVersion: 1.1.7-rc.1
-    created: "2026-12-30T13:51:14.905786109+01:00"
+    created: "2026-12-31T13:49:07.457759124+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4655,7 +4710,7 @@ entries:
     version: 1.1.7-rc.1
   - apiVersion: v2
     appVersion: 1.1.6-rc.9
-    created: "2026-12-30T13:51:14.893548855+01:00"
+    created: "2026-12-31T13:49:07.442057416+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4698,7 +4753,7 @@ entries:
     version: 1.1.6-rc.9
   - apiVersion: v2
     appVersion: 1.1.6-rc.8
-    created: "2026-12-30T13:51:14.880180178+01:00"
+    created: "2026-12-31T13:49:07.431242074+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4741,7 +4796,7 @@ entries:
     version: 1.1.6-rc.8
   - apiVersion: v2
     appVersion: 1.1.6-rc.6
-    created: "2026-12-30T13:51:14.869239414+01:00"
+    created: "2026-12-31T13:49:07.419431085+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4784,7 +4839,7 @@ entries:
     version: 1.1.6-rc.6
   - apiVersion: v2
     appVersion: 1.1.6-rc.5
-    created: "2026-12-30T13:51:14.856633164+01:00"
+    created: "2026-12-31T13:49:07.406763467+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4827,7 +4882,7 @@ entries:
     version: 1.1.6-rc.5
   - apiVersion: v2
     appVersion: 1.1.6-rc.4
-    created: "2026-12-30T13:51:14.845287853+01:00"
+    created: "2026-12-31T13:49:07.398356271+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4870,7 +4925,7 @@ entries:
     version: 1.1.6-rc.4
   - apiVersion: v2
     appVersion: 1.1.6-rc.3
-    created: "2026-12-30T13:51:14.83475363+01:00"
+    created: "2026-12-31T13:49:07.385927367+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4913,7 +4968,7 @@ entries:
     version: 1.1.6-rc.3
   - apiVersion: v2
     appVersion: 1.1.6-rc.2
-    created: "2026-12-30T13:51:14.823438014+01:00"
+    created: "2026-12-31T13:49:07.37583664+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4956,7 +5011,7 @@ entries:
     version: 1.1.6-rc.2
   - apiVersion: v2
     appVersion: 1.1.6-rc.1
-    created: "2026-12-30T13:51:14.812318932+01:00"
+    created: "2026-12-31T13:49:07.362319893+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -4999,7 +5054,7 @@ entries:
     version: 1.1.6-rc.1
   - apiVersion: v2
     appVersion: 1.1.5-rc.3
-    created: "2026-12-30T13:51:14.800945402+01:00"
+    created: "2026-12-31T13:49:07.352483084+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5042,7 +5097,7 @@ entries:
     version: 1.1.5-rc.3
   - apiVersion: v2
     appVersion: 1.1.5-rc.1
-    created: "2026-12-30T13:51:14.790202638+01:00"
+    created: "2026-12-31T13:49:07.33853667+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5085,7 +5140,7 @@ entries:
     version: 1.1.5-rc.1
   - apiVersion: v2
     appVersion: 1.1.4-rc.12
-    created: "2026-12-30T13:51:14.73028178+01:00"
+    created: "2026-12-31T13:49:07.283939763+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5128,7 +5183,7 @@ entries:
     version: 1.1.4-rc.12
   - apiVersion: v2
     appVersion: 1.1.4-rc.11
-    created: "2026-12-30T13:51:14.719864792+01:00"
+    created: "2026-12-31T13:49:07.272726973+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5171,7 +5226,7 @@ entries:
     version: 1.1.4-rc.11
   - apiVersion: v2
     appVersion: 1.1.4-rc.7
-    created: "2026-12-30T13:51:14.778213157+01:00"
+    created: "2026-12-31T13:49:07.329206717+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5214,7 +5269,7 @@ entries:
     version: 1.1.4-rc.7
   - apiVersion: v2
     appVersion: 1.1.4-rc.4
-    created: "2026-12-30T13:51:14.768203731+01:00"
+    created: "2026-12-31T13:49:07.31562754+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5257,7 +5312,7 @@ entries:
     version: 1.1.4-rc.4
   - apiVersion: v2
     appVersion: 1.1.4-rc.3
-    created: "2026-12-30T13:51:14.753766215+01:00"
+    created: "2026-12-31T13:49:07.304925548+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5300,7 +5355,7 @@ entries:
     version: 1.1.4-rc.3
   - apiVersion: v2
     appVersion: 1.1.4-rc.2
-    created: "2026-12-30T13:51:14.741634083+01:00"
+    created: "2026-12-31T13:49:07.295838231+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5343,7 +5398,7 @@ entries:
     version: 1.1.4-rc.2
   - apiVersion: v2
     appVersion: 1.1.4-rc.1
-    created: "2026-12-30T13:51:14.708905224+01:00"
+    created: "2026-12-31T13:49:07.262768387+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5386,7 +5441,7 @@ entries:
     version: 1.1.4-rc.1
   - apiVersion: v2
     appVersion: 1.1.3-rc.3
-    created: "2026-12-30T13:51:14.699341228+01:00"
+    created: "2026-12-31T13:49:07.251711157+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5429,7 +5484,7 @@ entries:
     version: 1.1.3-rc.3
   - apiVersion: v2
     appVersion: 1.1.3-rc.1
-    created: "2026-12-30T13:51:14.684539597+01:00"
+    created: "2026-12-31T13:49:07.240696871+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5472,7 +5527,7 @@ entries:
     version: 1.1.3-rc.1
   - apiVersion: v2
     appVersion: 1.1.2-rc.10
-    created: "2026-12-30T13:51:14.541284697+01:00"
+    created: "2026-12-31T13:49:07.113562829+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5515,7 +5570,7 @@ entries:
     version: 1.1.2-rc.10
   - apiVersion: v2
     appVersion: 1.1.2-rc.9
-    created: "2026-12-30T13:51:14.585846693+01:00"
+    created: "2026-12-31T13:49:07.152183484+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5558,7 +5613,7 @@ entries:
     version: 1.1.2-rc.9
   - apiVersion: v2
     appVersion: 1.1.2-rc.8
-    created: "2026-12-30T13:51:14.57507111+01:00"
+    created: "2026-12-31T13:49:07.14118552+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5601,7 +5656,7 @@ entries:
     version: 1.1.2-rc.8
   - apiVersion: v2
     appVersion: 1.1.2-rc.6
-    created: "2026-12-30T13:51:14.564512383+01:00"
+    created: "2026-12-31T13:49:07.131008214+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5644,7 +5699,7 @@ entries:
     version: 1.1.2-rc.6
   - apiVersion: v2
     appVersion: 1.1.2-rc.5
-    created: "2026-12-30T13:51:14.550560292+01:00"
+    created: "2026-12-31T13:49:07.122979109+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -5687,7 +5742,7 @@ entries:
     version: 1.1.2-rc.5
   - apiVersion: v2
     appVersion: 1.1.2-gdemo-revert.1
-    created: "2026-12-30T13:51:14.528304915+01:00"
+    created: "2026-12-31T13:49:07.102311262+01:00"
     dependencies:
     - condition: meta.enabled
       name: meta
@@ -9271,4 +9326,4 @@ entries:
     urls:
     - https://github.com/berserkdb/helm-charts/releases/download/berserk-0.1.0/berserk-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-30T13:51:14.0636929+01:00"
+generated: "2026-12-31T13:49:06.618858192+01:00"
